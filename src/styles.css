@@ -36,6 +36,13 @@
 @layer base {
   html {
     scroll-padding-top: 62px;
+    scroll-padding-bottom: 72px;
+  }
+
+  @screen sm {
+    html {
+      scroll-padding-bottom: 88px;
+    }
   }
 
   @screen md {
@@ -45,15 +52,37 @@
   }
 
   a:focus-visible,
-  button:focus-visible {
-    outline: 2px solid theme('colors.brand-gold');
+  button:focus-visible,
+  .quote-field:focus-visible {
+    outline: 2px solid theme('colors.brand-obsidian');
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px theme('colors.light-on-primary');
+  }
+
+  @media (forced-colors: active) {
+    a:focus-visible,
+    button:focus-visible,
+    .quote-field:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+
+  .quote-field[aria-invalid="true"] {
+    border-color: theme('colors.light-error');
   }
 }
 
 @layer components {
   .layout-container {
     @apply mx-auto max-w-[1200px] px-gutter-md sm:px-page-margin;
+  }
+
+  .skip-link {
+    @apply fixed left-gutter-md top-gutter-md z-50 rounded bg-light-primary px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-primary;
+  }
+
+  .skip-link:not(:focus) {
+    @apply sr-only;
   }
 
   .material-symbols-outlined {

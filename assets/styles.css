@@ -799,6 +799,13 @@ input:where([type='file']):focus {
 
 html {
   scroll-padding-top: 62px;
+  scroll-padding-bottom: 72px;
+}
+
+@media (min-width: 640px) {
+  html {
+    scroll-padding-bottom: 88px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -808,9 +815,23 @@ html {
 }
 
 a:focus-visible,
-  button:focus-visible {
-  outline: 2px solid #C5A059;
+  button:focus-visible,
+  .quote-field:focus-visible {
+  outline: 2px solid #141311;
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #FFFFFF;
+}
+
+@media (forced-colors: active) {
+  a:focus-visible,
+    button:focus-visible,
+    .quote-field:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+.quote-field[aria-invalid="true"] {
+  border-color: #BA1A1A;
 }
 
 .layout-container {
@@ -826,6 +847,39 @@ a:focus-visible,
     padding-left: 24px;
     padding-right: 24px;
   }
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 50;
+  border-radius: 8px;
+  --tw-bg-opacity: 1;
+  background-color: rgb(0 39 33 / var(--tw-bg-opacity, 1));
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.3px;
+  font-weight: 600;
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 .material-symbols-outlined {
@@ -1107,6 +1161,11 @@ a:focus-visible,
   border-color: rgb(65 72 70 / var(--tw-border-opacity, 1));
 }
 
+.border-light-outline {
+  --tw-border-opacity: 1;
+  border-color: rgb(113 121 118 / var(--tw-border-opacity, 1));
+}
+
 .border-light-outline-variant {
   --tw-border-opacity: 1;
   border-color: rgb(192 200 197 / var(--tw-border-opacity, 1));
@@ -1339,6 +1398,10 @@ a:focus-visible,
   text-transform: uppercase;
 }
 
+.not-italic {
+  font-style: normal;
+}
+
 .tabular-nums {
   --tw-numeric-spacing: tabular-nums;
   font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction);
@@ -1368,6 +1431,11 @@ a:focus-visible,
   color: rgb(192 200 197 / var(--tw-text-opacity, 1));
 }
 
+.text-light-error {
+  --tw-text-opacity: 1;
+  color: rgb(186 26 26 / var(--tw-text-opacity, 1));
+}
+
 .text-light-on-surface {
   --tw-text-opacity: 1;
   color: rgb(29 27 23 / var(--tw-text-opacity, 1));
@@ -1381,6 +1449,10 @@ a:focus-visible,
 .text-light-primary {
   --tw-text-opacity: 1;
   color: rgb(0 39 33 / var(--tw-text-opacity, 1));
+}
+
+.underline {
+  text-decoration-line: underline;
 }
 
 .antialiased {
@@ -1454,22 +1526,6 @@ a:focus-visible,
 .focus\:ring-light-primary:focus {
   --tw-ring-opacity: 1;
   --tw-ring-color: rgb(0 39 33 / var(--tw-ring-opacity, 1));
-}
-
-.focus-visible\:outline:focus-visible {
-  outline-style: solid;
-}
-
-.focus-visible\:outline-2:focus-visible {
-  outline-width: 2px;
-}
-
-.focus-visible\:outline-offset-2:focus-visible {
-  outline-offset: 2px;
-}
-
-.focus-visible\:outline-brand-gold:focus-visible {
-  outline-color: #C5A059;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1639,6 +1695,11 @@ a:focus-visible,
   .sm\:tracking-widest {
     letter-spacing: 0.1em;
   }
+
+  .sm\:text-dark-on-surface {
+    --tw-text-opacity: 1;
+    color: rgb(231 226 218 / var(--tw-text-opacity, 1));
+  }
 }
 
 @media (min-width: 768px) {
@@ -1769,5 +1830,10 @@ a:focus-visible,
     line-height: 46px;
     letter-spacing: -0.5px;
     font-weight: 700;
+  }
+
+  .lg\:text-dark-on-surface-variant {
+    --tw-text-opacity: 1;
+    color: rgb(192 200 197 / var(--tw-text-opacity, 1));
   }
 }

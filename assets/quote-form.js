@@ -1,5 +1,24 @@
 const quoteForm = document.querySelector('#quote-form');
 
+quoteForm.addEventListener('invalid', (event) => {
+  const field = event.target;
+  const error = document.getElementById(`${field.id}-error`);
+  if (error) {
+    error.hidden = false;
+    field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-describedby', error.id);
+  }
+}, true);
+
+quoteForm.addEventListener('input', (event) => {
+  const field = event.target;
+  if (field.hasAttribute('aria-invalid') && field.validity.valid) {
+    document.getElementById(field.getAttribute('aria-describedby')).hidden = true;
+    field.removeAttribute('aria-invalid');
+    field.removeAttribute('aria-describedby');
+  }
+});
+
 quoteForm.addEventListener('submit', (event) => {
   event.preventDefault();
 

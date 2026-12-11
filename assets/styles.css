@@ -798,17 +798,16 @@ input:where([type='file']):focus {
 }
 
 html {
-  /* Leave room for the hosting badge below the floating WhatsApp button. */
-  --floating-whatsapp-bottom: 80px;
+  --floating-whatsapp-bottom: 16px;
   --floating-whatsapp-size: 48px;
-  --floating-whatsapp-clearance: calc(var(--floating-whatsapp-bottom) + var(--floating-whatsapp-size) + 12px);
+  --floating-whatsapp-clearance: calc(var(--floating-whatsapp-bottom) + var(--floating-whatsapp-size) + 16px);
   scroll-padding-top: 62px;
   scroll-padding-bottom: var(--floating-whatsapp-clearance);
 }
 
 @media (min-width: 640px) {
   html {
-    --floating-whatsapp-bottom: 88px;
+    --floating-whatsapp-bottom: 24px;
     --floating-whatsapp-size: 56px;
   }
 }

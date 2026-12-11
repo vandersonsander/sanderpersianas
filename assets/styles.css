@@ -798,13 +798,18 @@ input:where([type='file']):focus {
 }
 
 html {
+  /* Leave room for the hosting badge below the floating WhatsApp button. */
+  --floating-whatsapp-bottom: 80px;
+  --floating-whatsapp-size: 48px;
+  --floating-whatsapp-clearance: calc(var(--floating-whatsapp-bottom) + var(--floating-whatsapp-size) + 12px);
   scroll-padding-top: 62px;
-  scroll-padding-bottom: 72px;
+  scroll-padding-bottom: var(--floating-whatsapp-clearance);
 }
 
 @media (min-width: 640px) {
   html {
-    scroll-padding-bottom: 88px;
+    --floating-whatsapp-bottom: 88px;
+    --floating-whatsapp-size: 56px;
   }
 }
 
@@ -882,8 +887,15 @@ a:focus-visible,
   border-width: 0;
 }
 
+.site-footer {
+  padding-bottom: var(--floating-whatsapp-clearance);
+}
+
 .floating-whatsapp {
   --whatsapp-green: #25d366;
+  bottom: var(--floating-whatsapp-bottom);
+  width: var(--floating-whatsapp-size);
+  height: var(--floating-whatsapp-size);
   background-color: var(--whatsapp-green);
 }
 
@@ -966,10 +978,6 @@ a:focus-visible,
   inset: 0px;
 }
 
-.bottom-gutter-md {
-  bottom: 16px;
-}
-
 .right-gutter-md {
   right: 16px;
 }
@@ -1048,10 +1056,6 @@ a:focus-visible,
 
 .min-h-screen {
   min-height: 100vh;
-}
-
-.w-12 {
-  width: 3rem;
 }
 
 .w-16 {
@@ -1337,10 +1341,6 @@ a:focus-visible,
   padding-bottom: 32px;
 }
 
-.pb-20 {
-  padding-bottom: 5rem;
-}
-
 .pb-gutter-md {
   padding-bottom: 16px;
 }
@@ -1572,10 +1572,6 @@ a:focus-visible,
 }
 
 @media (min-width: 640px) {
-  .sm\:bottom-gutter-lg {
-    bottom: 24px;
-  }
-
   .sm\:right-gutter-lg {
     right: 24px;
   }
@@ -1592,10 +1588,6 @@ a:focus-visible,
     display: none;
   }
 
-  .sm\:h-14 {
-    height: 3.5rem;
-  }
-
   .sm\:h-5 {
     height: 1.25rem;
   }
@@ -1606,10 +1598,6 @@ a:focus-visible,
 
   .sm\:h-7 {
     height: 1.75rem;
-  }
-
-  .sm\:w-14 {
-    width: 3.5rem;
   }
 
   .sm\:w-5 {
@@ -1690,10 +1678,6 @@ a:focus-visible,
   .sm\:py-section {
     padding-top: 64px;
     padding-bottom: 64px;
-  }
-
-  .sm\:pb-24 {
-    padding-bottom: 6rem;
   }
 
   .sm\:pb-gutter-lg {

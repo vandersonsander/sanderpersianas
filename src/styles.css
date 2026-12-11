@@ -35,13 +35,18 @@
 
 @layer base {
   html {
+    /* Leave room for the hosting badge below the floating WhatsApp button. */
+    --floating-whatsapp-bottom: 80px;
+    --floating-whatsapp-size: 48px;
+    --floating-whatsapp-clearance: calc(var(--floating-whatsapp-bottom) + var(--floating-whatsapp-size) + 12px);
     scroll-padding-top: 62px;
-    scroll-padding-bottom: 72px;
+    scroll-padding-bottom: var(--floating-whatsapp-clearance);
   }
 
   @screen sm {
     html {
-      scroll-padding-bottom: 88px;
+      --floating-whatsapp-bottom: 88px;
+      --floating-whatsapp-size: 56px;
     }
   }
 
@@ -85,8 +90,15 @@
     @apply sr-only;
   }
 
+  .site-footer {
+    padding-bottom: var(--floating-whatsapp-clearance);
+  }
+
   .floating-whatsapp {
     --whatsapp-green: #25d366;
+    bottom: var(--floating-whatsapp-bottom);
+    width: var(--floating-whatsapp-size);
+    height: var(--floating-whatsapp-size);
     background-color: var(--whatsapp-green);
   }
 
